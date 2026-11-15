@@ -8,5 +8,5 @@
 
 ## 云端推送
 
-- 遵循 `codex/AGENTS.md` 中的用户约定：`codex/` 分支只保留本地；用户发起推送云端时，默认将本次任务合入本地 main，再仅推送远端 main。
+- 遵循 `codex/AGENTS.md` 中的用户约定：`codex/` 分支只保留本地；获准后先 squash 到本地 main、切换 main 并安全删除开发分支，展示结果并等待用户确认没有问题后，仅推送远端 main。
 - 全局 Codex 约定的源文件维护在本仓库 `codex/AGENTS.md`，`~/.codex/AGENTS.md` 仅保留软链接。

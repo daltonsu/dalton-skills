@@ -1,0 +1,4 @@
+interface:
+  display_name: "分支处理"
+  short_description: "统一普通与 Fork 项目的分支复用、提交交付、上游同步和贡献流程"
+  default_prompt: "使用 $branch-management，核对当前仓库与分支状态，按本次授权准备开发分支、整合交付、同步上游或准备贡献，并报告验证及推送状态。"

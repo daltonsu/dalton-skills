@@ -2,33 +2,12 @@
 
 个人维护的 Codex Skill 源文件。开发技能放在 `dev-skills/<skill-name>/`，投资技能放在 `invest-skills/<skill-name>/`，`~/.codex/skills/` 仅为这些自建 Skill 保留软链接；系统与插件技能不纳入管理。
 
-## 当前技能
+## 投资 Skill
 
-- `requirement-dev`（需求开发）：支持飞书、本地 Markdown 需求/问题清单、验收报告和直接描述；可按问题记录继续修复；确认需求与分支后每完成一项自动本地 commit，推送另行确认。
-- `requirement-acceptance`（需求验收）：支持飞书、本地 Markdown 需求/问题清单和直接描述，通过代码、测试和页面操作独立验收，产出有证据的本地报告。
-- `fork-project-dev`（fork项目开发）：parent/main 保存上游原版，main 维护个人稳定版；默认在 codex/dev 开发后直接合回 main，上游更新直接合入本地 main，dev 可选；向原仓库提交 PR 使用独立的 contrib/ 分支。
-- `next-day-trade-plan`（次日波段交易计划）：面向约两周日 K 波段、晚上选股且不盯盘的风格，支持预定时段执行或买卖条件单，规划利润垫首减、余仓等待后续冲高，在整个波段中分三批退出。
-- `stock-candidate-review`（B1/B2 选股复核）：根据股票代码或截图，结合最新日 K、形态、成交量、位置和盈亏比，简洁判断候选股当前是否有交易价值。
-
-开发调用示例：
-
-> 使用 $requirement-dev，读取项目 docs/issues.md，修复其中未完成的问题；先让我确认需求和分支，每完成一项自动本地 commit，推送前再问我。
-
-调用名为 `$requirement-dev`，需求来源不限于飞书。
-
-验收调用示例：
-
-> 使用 $requirement-acceptance，对照项目 docs/issues.md 验收问题 ISSUE-01 和 ISSUE-02，生成验收报告。
-
-报告默认存入被验收项目的专用目录并由 Git 忽略，不上传仓库。
-
-Fork 项目调用示例：
-
-> 使用 $fork-project-dev，在 codex/dev 开发我的特色功能并验证后直接合回 main；parent/main 保留上游原版，同步时把上游更新直接合入本地 main。
-
-默认功能路线为 `main → codex/dev → main`，同步路线为 `upstream/main → parent/main → main`，均在验证通过后才推送或部署。dev 仅在需要时加入；上游同步使用普通 merge 保留祖先关系，不套用功能交付的 squash 约定。
-
-上游贡献路线为 `parent/main → contrib/<改动描述> → 自己的 fork → 原仓库 PR`，每个 PR 一条分支，例如 `contrib/fix-rule-validation`。先同步原版基线，只包含本次贡献的改动；PR 目标遵循原项目贡献指南。
+| Skill | 名称 | 用途 |
+| --- | --- | --- |
+| `next-day-trade-plan` | 次日波段交易计划 | 结合持仓和最新日 K 制定约两周波段的次日计划，支持预定时段执行或买卖条件单，规划利润垫首减及分三批退出；只生成计划，不执行交易。 |
+| `stock-candidate-review` | B1/B2 选股复核 | 根据股票代码或截图，结合最新日 K、形态、成交量、位置和盈亏比，判断候选股当前是否有交易价值，也支持复核几天前入选的股票。 |
 
 交易计划调用示例：
 
@@ -40,9 +19,45 @@ Fork 项目调用示例：
 
 > 使用 $stock-candidate-review，分析我几天前用 B1/B2 选出的股票：<代码>，判断现在是否值得交易，并计算盈亏比。
 
+## 开发 Skill
+
+| Skill | 名称 | 用途 |
+| --- | --- | --- |
+| `requirement-dev` | 需求开发 | 根据飞书、本地 Markdown 需求或问题清单、验收报告及直接描述，逐项开发、修复、验证并自动本地提交；分支准备与交付复用分支处理。 |
+| `requirement-acceptance` | 需求验收 | 对照需求或问题清单，通过代码、测试及实际页面/API 操作逐项验收，生成有证据的报告；默认不修改业务代码。 |
+| `branch-management` | 分支处理 | 管理普通项目和 Fork 的分支复用、worktree、提交规范、squash 交付、安全清理及确认后推送，并支持上游同步和独立贡献流程。 |
+
+开发调用示例：
+
+> 使用 $requirement-dev，读取项目 docs/issues.md，修复其中未完成的问题；按已确认范围逐项验证并自动本地 commit，分支准备及获准后的交付使用分支处理。
+
+调用名仍为 `$requirement-dev`，需求来源不限于飞书。它负责需求实现和验证；`$branch-management` 负责 Git 操作，两个 Skill 共用同一任务记录。
+
+验收调用示例：
+
+> 使用 $requirement-acceptance，对照项目 docs/issues.md 验收问题 ISSUE-01 和 ISSUE-02，生成验收报告。
+
+报告默认存入被验收项目的专用目录并由 Git 忽略，不上传仓库。
+
+分支处理调用示例：
+
+> 使用 $branch-management，检查当前仓库并准备本次开发分支，保护已有改动。
+
+> 使用 $branch-management，将本次已确认改动合入本地 main，验证后切换 main 并安全删除已完整整合的开发分支，暂不推送。
+
+普通项目及 Fork 个人功能的默认路线为 `main → codex/dev → main`：开发分支仅本地使用，复用已有 codex/dev；获准后 squash 到 main，验证、切 main、安全删除开发分支，展示结果并等待确认后才推送。
+
+Fork 同步调用示例：
+
+> 使用 $branch-management，同步这个 Fork 的上游更新，先核实 upstream 与 parent/main，再合入个人 main 并验证。
+
+同步路线为 `upstream/main → parent/main → main`，使用普通 merge 保留上游祖先关系，不套用个人功能的 squash。普通项目不创建 Fork 专用分支与远端；dev 仅在项目确实采用时使用。
+
+上游贡献路线为 `parent/main → contrib/<改动描述> → 自己的 fork → 原仓库 PR`。每个 PR 一条分支，先同步基线，只加入本次贡献。推送与 PR 必须在本次授权和适用约定允许的范围内执行；贡献流程不将 codex/dev 改名发布。
+
 ## 分支与云端推送约定
 
-本节用于本技能仓库的交付；使用 `fork-project-dev` 管理的 fork 项目遵循其个人分支流程。
+本节用于本技能仓库的交付。`branch-management` 统一承接这些操作规则；Fork 上游同步与贡献分别采用其专门路线，且遵守适用的用户和仓库约定。
 
 `codex/` 分支只保留本地。获准本地合并或明确发起“推送云端”时，先将本次已确认任务 squash 到本地 main 并验证，再切换到 main、安全删除本地开发分支，展示结果并等待用户确认没有问题、可以推送后，仅推送远端 main。最初的推送指令不省略整合后的结果确认；同一结果已展示并获确认时不重复询问。删除不再归档，也不以推送成功为前提；未完整合入、存在新增未合并提交、工作区占用或无法安全删除时保留并说明，不跳过阻塞直接推送。
 
@@ -68,4 +83,4 @@ ln -s /Users/dalton/repo/03_pers-proj/dalton-skills/dev-skills/<skill-name> /Use
 ln -s /Users/dalton/repo/03_pers-proj/dalton-skills/invest-skills/next-day-trade-plan /Users/dalton/.codex/skills/next-day-trade-plan
 ```
 
-本仓库不保存凭据、公司需求快照和任务执行记录。`requirement-dev` 的任务记录存放在 Codex 用户目录外部任务区，不随技能提交。
+本仓库不保存凭据、公司需求快照和任务执行记录。需求开发记录存于 Codex 用户目录的 requirement-dev/tasks；分支处理调用时复用它，独立使用时存于 branch-management/tasks，均不随技能提交。

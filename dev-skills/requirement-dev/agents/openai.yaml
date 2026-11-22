@@ -1,4 +1,4 @@
 interface:
   display_name: "需求开发"
-  short_description: "复用 codex/dev 逐项提交，squash 后切 main、删开发分支，确认结果后推送"
-  default_prompt: "使用 $requirement-dev，根据需求文档或问题清单开发，复用 codex/dev 逐项验证并本地提交；获准后 squash 到 main，汇总消息尽量不超过 100 字、一定不超过 150 字，保持语义完整；验证后切换 main、安全删除本地开发分支，展示结果并等我确认没有问题后再推送远端 main。"
+  short_description: "按需求或问题清单逐项实现、验证和本地提交，分支及交付复用分支处理"
+  default_prompt: "使用 $requirement-dev，根据需求文档或问题清单逐项开发、验证并自动本地提交，分支准备与获准后的交付使用 branch-management。"

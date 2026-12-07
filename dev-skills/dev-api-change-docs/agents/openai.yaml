@@ -1,0 +1,4 @@
+interface:
+  display_name: "接口修改建议编写"
+  short_description: "为接入同事说明接口或调用方式的变化，给出具体改法、兼容事项与验收标准"
+  default_prompt: "使用 $dev-api-change-docs，将本次接口或客户端调用问题整理成给接入同事的修改建议，写清新旧差异、具体改法、兼容事项和验收标准。"

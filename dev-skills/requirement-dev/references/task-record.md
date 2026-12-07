@@ -6,7 +6,7 @@
 
 保存以下文件：
 - `requirement.md`：标注各来源与选中条目的需求快照；多文件可另存 sources/ 中独立快照并记录路径。MD 读取原工作区当前内容，不限 Git 已提交版本。直接描述保存用户原话与补充。不含访问令牌或无关敏感信息。
-- `plan.md`：已确认范围、需求/问题单元、验收条件、基础分支、本地提交分支、推送目标（如有）、用户确认原话与时间。
+- `plan.md`：已确认范围、需求/问题单元、验收条件、基础分支、本地提交分支、用户指定的本地合入目标（未指定则留空）、推送目标（如有）、用户确认原话与时间。
 - `task.json`：结构化执行记录。
 
 最小记录格式如下；未知值使用 null，不编造。除任务内快照引用外所有路径存绝对路径，时间使用带时区的 ISO 8601。
@@ -23,11 +23,12 @@
   "repo": "",
   "remote": null,
   "target_branch": null,
-  "integration_branch": "main",
+  "integration_branch": null,
   "integration_status": "not_started",
   "integration_method": null,
   "integration_base_sha": null,
   "integration_sources": [],
+  "integration_history": [],
   "integrated_sha": null,
   "pushed_sha": null,
   "branch_cleanup": null,

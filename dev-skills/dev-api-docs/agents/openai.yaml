@@ -1,0 +1,4 @@
+interface:
+  display_name: "接口文档编写"
+  short_description: "依据实际实现维护接口调用说明、字段和示例，并同步 OpenAPI 与接入流程"
+  default_prompt: "使用 $dev-api-docs，依据当前实现和现有接口文档，补充调用方法、请求响应、错误处理与接入流程，并同步受影响的 OpenAPI 和索引。"
